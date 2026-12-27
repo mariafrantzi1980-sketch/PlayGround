@@ -1,0 +1,45 @@
+* { box-sizing: border-box; }
+html, body { width:100%; height:100%; margin:0; overflow:hidden; background:#05070a; font-family:"Arial Narrow",Impact,sans-serif; color:white; touch-action:none; }
+#game { position:absolute; inset:0; width:100%; height:100%; }
+#hud { position:absolute; inset:0; pointer-events:none; text-shadow:2px 2px 2px #000; }
+#brand { position:absolute; left:28px; top:20px; font-size:23px; letter-spacing:3px; opacity:.95; }
+#brand span { color:#ff3b8d; font-style:italic; }
+#stats { position:absolute; right:28px; top:18px; width:245px; }
+.stat { width:150px; height:24px; margin-left:auto; text-align:right; }
+.stat small { display:inline-block; width:58px; font-size:11px; letter-spacing:1px; vertical-align:middle; }
+.bar { display:inline-block; width:86px; height:7px; background:#111b; border:1px solid #fff7; transform:skewX(-15deg); overflow:hidden; }
+.bar i { display:block; height:100%; width:100%; background:#72e26b; }
+.bar.armor i { background:#64b6ff; width:100%; }
+#cash { margin-top:-2px; color:#79e48a; font-size:30px; text-align:right; letter-spacing:2px; }
+#wanted { height:24px; text-align:right; color:#ffdb43; font-size:23px; letter-spacing:3px; }
+#wanted span { opacity:.18; } #wanted span.active { opacity:1; }
+#mission { position:absolute; left:28px; bottom:28px; border-left:4px solid #ffc400; padding:8px 16px 8px 12px; background:linear-gradient(90deg,#07111bcc,#07111b33); text-shadow:2px 2px #000; }
+#missionLabel { color:#ffc400; font-size:11px; letter-spacing:3px; }
+#missionText { margin-top:3px; font-size:19px; }
+#minimap { position:absolute; right:24px; bottom:24px; width:190px; height:190px; border:3px solid #dbe8eacc; border-radius:50%; overflow:hidden; background:#18222a; box-shadow:0 0 0 5px #111b,0 4px 18px #000b; }
+#map { width:190px; height:190px; }
+#mapArrow { position:absolute; left:84px; top:79px; color:#fff; font-size:23px; filter:drop-shadow(1px 2px 1px #000); }
+#speedometer { display:none; position:absolute; right:225px; bottom:38px; text-align:right; text-shadow:2px 2px #000; }
+#speedometer b { font-size:42px; } #speedometer span { display:block; color:#ffce35; font-size:10px; letter-spacing:2px; }
+#weapon { position:absolute; right:225px; bottom:96px; text-align:center; opacity:0; }
+#weaponIcon { width:48px; height:48px; border:2px solid #fff9; transform:rotate(45deg); font-size:26px; line-height:44px; }
+#weaponIcon::first-letter { transform:rotate(-45deg); } #weapon small { display:block; margin-top:8px; }
+#crosshair { display:none; position:absolute; width:18px; height:18px; border:2px solid #fff; border-radius:50%; pointer-events:none; filter:drop-shadow(1px 1px 1px #000); }
+#crosshair:before,#crosshair:after { content:""; position:absolute; background:#fff; } #crosshair:before{width:6px;height:2px;left:-5px;top:6px;box-shadow:20px 0 #fff} #crosshair:after{width:2px;height:6px;left:6px;top:-5px;box-shadow:0 20px #fff}
+#startScreen { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 70% 40%,#d83172 0,#2b1641 28%,#08111d 58%,#020305 100%); overflow:hidden; }
+#startScreen:before { content:""; position:absolute; width:150%; height:260px; bottom:-80px; background:linear-gradient(155deg,transparent 44%,#04070a 45%,#04070a 47%,transparent 48%),linear-gradient(25deg,transparent 45%,#04070a 46%,#04070a 49%,transparent 50%); opacity:.9; }
+.scanlines { position:absolute; inset:0; background:repeating-linear-gradient(0deg,#fff1 0,#fff1 1px,transparent 1px,transparent 4px); mix-blend-mode:overlay; opacity:.18; }
+.titleCard { position:relative; z-index:2; text-align:center; transform:rotate(-2deg); }
+.titleCard p { margin:0; letter-spacing:12px; font-size:16px; }
+.titleCard h1 { margin:-5px 0 8px; font-size:clamp(58px,9vw,112px); line-height:.95; font-style:italic; letter-spacing:-5px; color:#ff67a6; text-shadow:5px 5px 0 #4e1838,10px 10px 20px #000; }
+.titleCard h1 em { color:#f5d967; }
+.rule { width:70%; height:3px; margin:18px auto; background:#fff; box-shadow:0 4px #ff67a6; }
+.tagline { color:#fff; font-size:12px!important; }
+#startButton,#resumeButton { display:block; margin:34px auto 16px; border:2px solid #fff; background:#ff367f; color:white; padding:15px 24px; font:700 16px Impact,sans-serif; letter-spacing:2px; box-shadow:6px 7px 0 #4a1538; cursor:pointer; }
+.titleCard small { font-family:Arial,sans-serif; font-size:10px; opacity:.75; letter-spacing:1px; }
+#pauseScreen { display:none; position:absolute; inset:0; z-index:20; align-items:center; justify-content:center; flex-direction:column; background:#02040aaa; backdrop-filter:blur(5px); }
+#pauseScreen h2 { font-size:55px; letter-spacing:8px; }
+#touch { display:none; position:absolute; inset:0; pointer-events:none; }
+#stick { position:absolute; left:28px; bottom:100px; width:110px; height:110px; border:2px solid #ffffff55; border-radius:50%; pointer-events:auto; } #stick i { position:absolute; width:46px;height:46px;left:30px;top:30px;border-radius:50%;background:#ffffff38;border:2px solid #fff8; }
+#actionButton { position:absolute; right:28px; bottom:105px; width:82px;height:82px;border-radius:50%;border:2px solid #fff9;background:#ff367faa;color:#fff;font:700 12px Impact,sans-serif;pointer-events:auto; }
+@media (pointer:coarse),(max-width:900px) { #touch{display:block} #mission{bottom:16px} #minimap{width:130px;height:130px;right:12px;bottom:12px} #map{width:130px;height:130px} #mapArrow{left:56px;top:53px} #brand{left:12px;top:10px;font-size:18px} #stats{right:12px;top:8px;transform:scale(.78);transform-origin:top right} #weapon{display:none} }

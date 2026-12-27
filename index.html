@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Vice District</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud">
+    <div id="brand"><span>VICE</span> DISTRICT</div>
+    <div id="stats">
+      <div class="stat"><small>HEALTH</small><div class="bar"><i id="healthBar"></i></div></div>
+      <div class="stat"><small>ARMOR</small><div class="bar armor"><i id="armorBar"></i></div></div>
+      <div id="cash">$000000</div>
+      <div id="wanted"><span>☆</span><span>☆</span><span>☆</span><span>☆</span><span>☆</span></div>
+    </div>
+  </div>
+
+  <div id="mission">
+    <div id="missionLabel">ACTIVE JOB</div>
+    <div id="missionText">Reach the yellow marker</div>
+  </div>
+
+  <div id="speedometer"><b id="speed">0</b><span>MPH</span></div>
+
+  <div id="weapon"><div id="weaponIcon">✦</div><small id="ammo">INFINITE</small></div>
+
+  <div id="crosshair"></div>
+  <div id="minimap"><canvas id="map" width="190" height="190"></canvas><div id="mapMask"></div><div id="mapArrow">▲</div></div>
+
+  <div id="startScreen">
+    <div class="scanlines"></div>
+    <div class="titleCard">
+      <p>WELCOME TO</p>
+      <h1>VICE <em>DISTRICT</em></h1>
+      <div class="rule"></div>
+      <p class="tagline">THE CITY NEVER SLEEPS. MAKE IT FEAR YOU.</p>
+      <button id="startButton">ENTER THE DISTRICT</button>
+      <small>WASD / ARROWS TO MOVE · SHIFT TO DRIVE · CLICK TO SHOOT</small>
+    </div>
+  </div>
+
+  <div id="pauseScreen">
+    <h2>PAUSED</h2>
+    <button id="resumeButton">RESUME</button>
+  </div>
+
+  <div id="touch">
+    <div id="stick"><i></i></div>
+    <button id="actionButton">ACTION</button>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
